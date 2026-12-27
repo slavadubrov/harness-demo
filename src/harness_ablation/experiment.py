@@ -35,7 +35,7 @@ class Settings:
 
 
 def summarize_trials(rows: list[dict[str, Any]]) -> dict[str, Any]:
-    summary = {}
+    summary: dict[str, Any] = {}
     for arm in ("blind-retry", "check-feedback"):
         subset = [row for row in rows if row["arm"] == arm]
         counts = Counter(row["status"] for row in subset)
@@ -47,7 +47,10 @@ def summarize_trials(rows: list[dict[str, Any]]) -> dict[str, Any]:
         }
     pairs: dict[tuple[str, int], dict[str, str]] = {}
     for row in rows:
-        pairs.setdefault((row["task"], row["trial"]), {})[row["arm"]] = row["status"]
+        pair = pairs.setdefault((row["task"], row["trial"]), {})
+        if row["arm"] in pair:
+            raise ValueError("Duplicate task, trial and arm")
+        pair[row["arm"]] = row["status"]
     scored = [
         pair
         for pair in pairs.values()
@@ -146,7 +149,7 @@ def run_experiment(
             }
         ]
         for attempt in range(2):
-            request = {
+            request: dict[str, Any] = {
                 "model": settings.model,
                 "input": list(history),
                 "instructions": "Return only a normalizer config matching the request.",

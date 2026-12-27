@@ -19,10 +19,27 @@ test:
 lint:
 	$(UV) ruff check .
 
-format:
+format-check:
 	$(UV) ruff format --check .
 
 typecheck:
 	$(UV) mypy src
 
-check: lint format typecheck test
+check: lint format-check typecheck test
+
+.PHONY: setup format types scan check
+
+setup:
+	uv sync --locked
+
+format:
+	uv run --locked ruff check --fix .
+	uv run --locked ruff format .
+
+types:
+	uv run --locked --extra live pyrefly check
+
+scan:
+	SKYLOS_NO_TELEMETRY=1 uv run --locked skylos . -a --gate --no-upload --no-clipboard --format concise
+
+check: types scan

@@ -5,11 +5,18 @@ particular artifact passed its checks. Start with a deterministic simulation,
 execute real checks without a model, then optionally measure an LLM with and
 without check feedback.
 
+![Check whether a task actually succeeded. Task, run and inspect, verdict.](assets/evaluation-flow.svg)
+
+With [uv](https://docs.astral.sh/uv/) and Make, run these commands from the repository root. Python 3.14 is the default.
+
+```sh
+make setup
+make run
+```
+
 Companion to [Harness Engineering for AI Agents](https://slavadubrov.github.io/blog/2026/07/22/ai-agent-harness-engineering/).
 The article's [pinned revision `517353f3`](https://github.com/slavadubrov/harness-demo/tree/517353f3a47541d66099983170fe90812b6ef23b)
 reproduces the original simulation. The measured lanes below are a later addition.
-
-![An agent proposes data; the runner captures bytes, executes trusted checks and binds acceptance to the unchanged artifact.](assets/evaluation-flow.svg)
 
 ## Start here
 

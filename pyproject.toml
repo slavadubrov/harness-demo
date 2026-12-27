@@ -21,7 +21,7 @@ harness-eval = "harness_ablation.eval_cli:main"
 packages = ["src/harness_ablation"]
 
 [dependency-groups]
-dev = [
+dev = ["pyrefly", "skylos",
   "ruff>=0.12.0",
   "mypy>=1.15,<2",
 ]
@@ -37,3 +37,6 @@ target-version = "py311"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.uv]
+exclude-newer = "7 days"
