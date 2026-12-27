@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from harness_ablation.experiment import Settings, run_experiment
+from harness_ablation.experiment import Settings, run_experiment, summarize_trials
 from harness_ablation.provider import ProviderFailure, Reply
 from harness_ablation.suite import SUITE
 
@@ -33,6 +33,11 @@ def reply(text):
 
 
 class ExperimentTests(unittest.TestCase):
+    def test_duplicate_arm(self):
+        row = {"task": "a", "trial": 1, "arm": "blind-retry", "status": "passed"}
+        with self.assertRaisesRegex(ValueError, "Duplicate"):
+            summarize_trials([row, row])
+
     def test_only_feedback_changes_and_holdout_never_sent(self):
         requests = []
 
