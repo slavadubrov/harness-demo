@@ -113,3 +113,5 @@ make check    # Ruff, Pyrefly, Skylos and the tests
 `make help` lists all targets. Python 3.14 is the default; 3.12 is the oldest supported version. The simulation is in
 `model.py` and `cli.py`, the runner in `artifacts.py`, `suite.py`, `grader.py` and `runner.py`, and the live experiment in
 `provider.py` and `experiment.py`.
+
+License: [MIT](LICENSE).

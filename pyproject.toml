@@ -7,6 +7,7 @@ name = "harness-ablation-lab"
 version = "0.2.0"
 description = "Accept an agent's work by checking its exact files, not its words."
 readme = "README.md"
+license = "MIT"
 requires-python = ">=3.12"
 dependencies = []
 
