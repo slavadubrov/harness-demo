@@ -139,6 +139,18 @@ class EvaluationTests(unittest.TestCase):
             (root / "config.json").write_text(GOOD)
             self.assertEqual(main(["fixture", str(root)]), 0)
 
+    def test_live_without_a_key_makes_no_request(self):
+        with (
+            tempfile.TemporaryDirectory() as directory,
+            patch.dict("os.environ", {"OPENAI_API_KEY": ""}),
+            patch("sys.stderr") as errors,
+        ):
+            report = Path(directory, "live.json")
+            code = main(["live", "--model", "any", "--output", str(report)])
+            self.assertFalse(report.exists())
+        self.assertEqual(code, 2)
+        self.assertIn("OPENAI_API_KEY", str(errors.mock_calls))
+
 
 if __name__ == "__main__":
     unittest.main()

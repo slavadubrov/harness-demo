@@ -52,7 +52,7 @@ def normalize(text: str, config: dict[str, object]) -> str:
         text = text.upper()
     separator = config["separator"]
     if separator != "preserve":
-        # ponytail: whitespace-only DSL; add operations only with new task cases.
+        # Splits on whitespace only. Add an operation only with a new task case.
         text = str(separator).join(text.split())
     return text
 

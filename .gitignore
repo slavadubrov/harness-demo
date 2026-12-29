@@ -1,41 +1,20 @@
 __pycache__/
-*.py[cod]
-*.so
-.Python
 .venv/
 .env
-.env.local
-
-# IDE
-.idea/
-.vscode/
-*.swp
-
-# OS
-.DS_Store
-
-# Caches
-.pytest_cache/
-.mypy_cache/
+.env.*
+!.env.example
 .ruff_cache/
+.skylos/
 
-# Build
-dist/
+# Built packages
 build/
+dist/
 *.egg-info/
 
-# Eval artefacts
-report.md
-report.json
-data/cache/
-data/golden/*.jsonl
-
-# Notebooks
-.ipynb_checkpoints/
-
-# Qdrant local volume
-qdrant_storage/
-qdrant_bench/
-
-# Benchmark report
+# Reports of `harness-eval`
 report/
+
+# Editor and system files
+.idea/
+.vscode/
+.DS_Store

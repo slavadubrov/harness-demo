@@ -11,7 +11,7 @@ from harness_ablation.provider import OpenAIProvider, ProviderFailure
     importlib.util.find_spec("openai"), "Install --extra live for SDK tests"
 )
 class ProviderTests(unittest.TestCase):
-    def call(self, events=None, *, blocked=False):
+    def call(self, events=(), *, blocked=False):
         import httpx
         from openai import OpenAI
 
@@ -70,6 +70,18 @@ class ProviderTests(unittest.TestCase):
         self.assertEqual(caught.exception.code, "misalignment_policy_violation")
         self.assertEqual(caught.exception.response_id, "resp_partial")
         self.assertTrue(caught.exception.partial_output)
+
+    def test_failure_names_the_reason_of_the_api(self):
+        limit = {"incomplete_details": {"reason": "max_output_tokens"}}
+        failed = {"error": {"code": "server_error"}}
+        for event, code in (
+            ({"type": "response.incomplete", "response": limit}, "max_output_tokens"),
+            ({"type": "response.failed", "response": failed}, "server_error"),
+            ({"type": "error", "code": None, "message": "no code"}, "error"),
+        ):
+            with self.subTest(code=code), self.assertRaises(ProviderFailure) as caught:
+                self.call([event])
+            self.assertEqual(caught.exception.code, code)
 
     def test_disconnect_without_completed_event_fails(self):
         with self.assertRaises(ProviderFailure) as caught:

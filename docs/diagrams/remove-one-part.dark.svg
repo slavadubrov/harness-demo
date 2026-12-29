@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="618" viewBox="0 0 840 618" role="img" preserveAspectRatio="xMidYMid meet" data-visual-system="byte-diagram-v2" data-theme="dark" aria-labelledby="remove-one-part-title remove-one-part-desc" shape-rendering="geometricPrecision" text-rendering="geometricPrecision">
+<title id="remove-one-part-title">Remove one part and only the tasks that need it fail</title><desc id="remove-one-part-desc">A grid of 12 invented tasks and five harness parts. With no parts 1 task passes, with a retry policy 2, with a progress handoff 5, and with three more parts all 12. The last step adds three parts at once, so it cannot say which one helped. With all parts but one, 4 tasks fail without the retry policy, 5 without the progress handoff, 4 without the evaluator, 5 without fail-closed acceptance and 2 without the context reset.</desc>
+<style data-visual-system="byte-diagram-v2">* { animation: none !important; }</style>
+<defs><marker id="remove-one-part-arrow-flow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#EDF5F0"/></marker><marker id="remove-one-part-arrow-fail" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#FF6FB6"/></marker></defs>
+<rect width="840" height="618" rx="14" fill="#0C1210"/>
+<text x="32" y="48" font-family="Space Grotesk, IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="20" font-weight="700" fill="#EDF5F0">Remove one part and only the tasks that need it fail</text><text x="32" y="72" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="400" fill="#A8B8AF">12 invented tasks. A dot marks a part of the harness that the task needs. No model runs.</text>
+<text x="475" y="106" font-family="Space Grotesk, IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#EDF5F0" text-anchor="middle">retry</text><text x="475" y="123" font-family="Space Grotesk, IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#EDF5F0" text-anchor="middle">policy</text>
+<text x="549" y="106" font-family="Space Grotesk, IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#EDF5F0" text-anchor="middle">progress</text><text x="549" y="123" font-family="Space Grotesk, IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#EDF5F0" text-anchor="middle">handoff</text>
+<text x="623" y="122" font-family="Space Grotesk, IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#EDF5F0" text-anchor="middle">evaluator</text>
+<text x="697" y="106" font-family="Space Grotesk, IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#EDF5F0" text-anchor="middle">fail-closed</text><text x="697" y="123" font-family="Space Grotesk, IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#EDF5F0" text-anchor="middle">acceptance</text>
+<text x="771" y="106" font-family="Space Grotesk, IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#EDF5F0" text-anchor="middle">context</text><text x="771" y="123" font-family="Space Grotesk, IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#EDF5F0" text-anchor="middle">reset</text>
+<path d="M32 130h776" fill="none" stroke="#2B3B33" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="153" font-family="Space Grotesk, IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="600" fill="#EDF5F0">no parts</text>
+<text x="218" y="153" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#EDF5F0" text-anchor="end">1 of 12</text>
+<text x="230" y="153.5" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="400" fill="#EDF5F0">rename-api-field</text>
+
+<rect x="438" y="174" width="74" height="26" rx="6" fill="#13251C" stroke="none" stroke-width="1.5"/>
+<path d="M32 168h776" fill="none" stroke="#2B3B33" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="191" font-family="Space Grotesk, IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="600" fill="#EDF5F0">+ retry policy</text>
+<text x="218" y="191" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#EDF5F0" text-anchor="end">2 of 12</text>
+<text x="230" y="191.5" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="400" fill="#EDF5F0">fix-parser-edge-case</text>
+<circle cx="475" cy="187" r="6" fill="#EDF5F0"/>
+<rect x="438" y="212" width="148" height="78" rx="6" fill="#13251C" stroke="none" stroke-width="1.5"/>
+<path d="M32 206h776" fill="none" stroke="#2B3B33" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="230" font-family="Space Grotesk, IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="600" fill="#EDF5F0">+ progress handoff</text>
+<text x="32" y="249" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#EDF5F0">5 of 12 pass</text>
+<text x="230" y="229.5" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="400" fill="#EDF5F0">split-large-module</text>
+<circle cx="549" cy="225" r="6" fill="#EDF5F0"/>
+<text x="230" y="255.5" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="400" fill="#EDF5F0">migrate-config-format</text>
+<circle cx="475" cy="251" r="6" fill="#EDF5F0"/>
+<circle cx="549" cy="251" r="6" fill="#EDF5F0"/>
+<text x="230" y="281.5" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="400" fill="#EDF5F0">implement-importer</text>
+<circle cx="475" cy="277" r="6" fill="#EDF5F0"/>
+<circle cx="549" cy="277" r="6" fill="#EDF5F0"/>
+<rect x="438" y="302" width="370" height="182" rx="6" fill="#13251C" stroke="none" stroke-width="1.5"/>
+<path d="M32 296h776" fill="none" stroke="#2B3B33" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="320" font-family="Space Grotesk, IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="600" fill="#EDF5F0">+ three parts at once</text>
+<text x="32" y="339" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#EDF5F0">12 of 12 pass</text>
+<text x="32" y="370" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#FF6FB6">Seven more tasks pass,</text><text x="32" y="389" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#FF6FB6">but three parts are new.</text><text x="32" y="408" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#FF6FB6">Which one helped?</text>
+<text x="230" y="319.5" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="400" fill="#EDF5F0">add-cli-flag</text>
+<circle cx="697" cy="315" r="6" fill="#FF6FB6"/>
+<text x="230" y="345.5" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="400" fill="#EDF5F0">repair-css-regression</text>
+<circle cx="623" cy="341" r="6" fill="#FF6FB6"/>
+<text x="230" y="371.5" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="400" fill="#EDF5F0">wire-browser-test</text>
+<circle cx="623" cy="367" r="6" fill="#FF6FB6"/>
+<circle cx="697" cy="367" r="6" fill="#FF6FB6"/>
+<text x="230" y="397.5" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="400" fill="#EDF5F0">multi-file-refactor</text>
+<circle cx="549" cy="393" r="6" fill="#EDF5F0"/>
+<circle cx="623" cy="393" r="6" fill="#FF6FB6"/>
+<circle cx="771" cy="393" r="6" fill="#FF6FB6"/>
+<text x="230" y="423.5" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="400" fill="#EDF5F0">resume-after-context-loss</text>
+<circle cx="549" cy="419" r="6" fill="#EDF5F0"/>
+<circle cx="697" cy="419" r="6" fill="#FF6FB6"/>
+<circle cx="771" cy="419" r="6" fill="#FF6FB6"/>
+<text x="230" y="449.5" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="400" fill="#EDF5F0">stabilize-flaky-test</text>
+<circle cx="475" cy="445" r="6" fill="#EDF5F0"/>
+<circle cx="697" cy="445" r="6" fill="#FF6FB6"/>
+<text x="230" y="475.5" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="400" fill="#EDF5F0">finish-polished-ui</text>
+<circle cx="623" cy="471" r="6" fill="#FF6FB6"/>
+<circle cx="697" cy="471" r="6" fill="#FF6FB6"/>
+<rect x="32" y="496" width="776" height="58" rx="10" fill="#1B2621" stroke="#2B3B33" stroke-width="1"/>
+<text x="48" y="521" font-family="Space Grotesk, IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="600" fill="#EDF5F0">All five parts, minus one</text>
+<text x="48" y="541" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#A8B8AF">tasks that fail without this part</text>
+<text x="475" y="532" font-family="Space Grotesk, IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="20" font-weight="600" fill="#EDF5F0" text-anchor="middle">4</text>
+<text x="549" y="532" font-family="Space Grotesk, IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="20" font-weight="600" fill="#EDF5F0" text-anchor="middle">5</text>
+<text x="623" y="532" font-family="Space Grotesk, IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="20" font-weight="600" fill="#EDF5F0" text-anchor="middle">4</text>
+<text x="697" y="532" font-family="Space Grotesk, IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="20" font-weight="600" fill="#EDF5F0" text-anchor="middle">5</text>
+<text x="771" y="532" font-family="Space Grotesk, IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="20" font-weight="600" fill="#EDF5F0" text-anchor="middle">2</text>
+<rect x="32" y="569" width="20" height="18" rx="5" fill="#13251C" stroke="none" stroke-width="1.5"/>
+<text x="60" y="583" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#EDF5F0">the part is switched on</text>
+<circle cx="236" cy="578" r="6" fill="#EDF5F0"/>
+<text x="252" y="583" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#EDF5F0">the task needs the part. It passes if all its dots are on green.</text>
+</svg>

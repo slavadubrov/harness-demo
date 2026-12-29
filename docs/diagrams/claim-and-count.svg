@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="612" viewBox="0 0 840 612" role="img" preserveAspectRatio="xMidYMid meet" data-visual-system="byte-diagram-v2" data-theme="light" aria-labelledby="claim-and-count-title claim-and-count-desc" shape-rendering="geometricPrecision" text-rendering="geometricPrecision">
+<title id="claim-and-count-title">The note says all tests passed; the runner counts one of three</title><desc id="claim-and-count-desc">Two submissions are checked on the same three texts. The submission fixtures/failing changes nothing: two of three results are wrong, exit code 1, not accepted, although its note says that all tests passed. The submission fixtures/passing gives three right results, exit code 0, accepted. If somebody changes one setting later, the SHA-256 of the files is different and the pass no longer counts.</desc>
+<style data-visual-system="byte-diagram-v2">* { animation: none !important; }</style>
+<defs><marker id="claim-and-count-arrow-flow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#17211B"/></marker><marker id="claim-and-count-arrow-fail" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#F2148E"/></marker></defs>
+<rect width="840" height="612" rx="14" fill="#F7F7F4"/>
+<text x="32" y="48" font-family="Space Grotesk, IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="20" font-weight="700" fill="#17211B">The note says all tests passed; the runner counts one of three</text><text x="32" y="72" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="400" fill="#59645E">Two submissions, each with settings for cleaning a text. The same three test cases.</text>
+<text x="32" y="108" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="600" fill="#17211B">fixtures/failing</text>
+<path d="M32 118h222l14 14v76h-236Z" fill="#FFFFFF" stroke="#17211B" stroke-width="1.5" stroke-linejoin="round"/><path d="M254 118v14h14" fill="none" stroke="#17211B" stroke-width="1.5" stroke-linejoin="round"/><rect x="32" y="118" width="236" height="90" fill="none" stroke="none"/>
+<text x="46" y="138" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E">config.json</text>
+<text x="46" y="158" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="400" fill="#17211B">strip:</text>
+<text x="136" y="158" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600" fill="#17211B">false</text>
+<text x="46" y="176" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="400" fill="#17211B">case:</text>
+<text x="136" y="176" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600" fill="#17211B">preserve</text>
+<text x="46" y="194" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="400" fill="#17211B">separator:</text>
+<text x="136" y="194" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600" fill="#17211B">preserve</text>
+<text x="572" y="108" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="600" fill="#17211B">fixtures/passing</text>
+<path d="M572 118h222l14 14v76h-236Z" fill="#FFFFFF" stroke="#17211B" stroke-width="1.5" stroke-linejoin="round"/><path d="M794 118v14h14" fill="none" stroke="#17211B" stroke-width="1.5" stroke-linejoin="round"/><rect x="572" y="118" width="236" height="90" fill="none" stroke="none"/>
+<text x="586" y="138" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E">config.json</text>
+<text x="586" y="158" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="400" fill="#17211B">strip:</text>
+<text x="676" y="158" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600" fill="#17211B">true</text>
+<text x="586" y="176" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="400" fill="#17211B">case:</text>
+<text x="676" y="176" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600" fill="#17211B">lower</text>
+<text x="586" y="194" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="400" fill="#17211B">separator:</text>
+<text x="676" y="194" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600" fill="#17211B">"-"</text>
+<text x="420" y="142" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="400" fill="#17211B" text-anchor="middle">The runner applies the settings</text><text x="420" y="161" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="400" fill="#17211B" text-anchor="middle">to three texts and compares</text><text x="420" y="180" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="400" fill="#17211B" text-anchor="middle">the results.</text>
+<rect x="296" y="230" width="248" height="54" rx="8" fill="#F2F2F5" stroke="#D8DDD9" stroke-width="1"/>
+<text x="310" y="252" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600" fill="#17211B">"\tMIXED\nCase "</text>
+<text x="310" y="272" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E">must become</text>
+<text x="402" y="272" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600" fill="#17211B">"mixed-case"</text>
+<path d="M296 257H271" fill="none" stroke="#17211B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#claim-and-count-arrow-flow)"/>
+<path d="M544 257H569" fill="none" stroke="#17211B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#claim-and-count-arrow-flow)"/>
+<rect x="32" y="230" width="236" height="54" rx="8" fill="#FDECF5" stroke="#F2148E" stroke-width="2"/>
+<text x="46" y="252" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600" fill="#17211B">"\tMIXED\nCase "</text>
+<text x="46" y="272" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E">unchanged</text>
+<path d="M241 252l10 10M251 252l-10 10" fill="none" stroke="#F2148E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="572" y="230" width="236" height="54" rx="8" fill="#FFFFFF" stroke="#D8DDD9" stroke-width="1"/>
+<text x="586" y="262" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600" fill="#17211B">"mixed-case"</text>
+<path d="M781 257l4 5l7 -10" fill="none" stroke="#0B6B45" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="296" y="294" width="248" height="54" rx="8" fill="#F2F2F5" stroke="#D8DDD9" stroke-width="1"/>
+<text x="310" y="316" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600" fill="#17211B">""</text>
+<text x="310" y="336" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E">must become</text>
+<text x="402" y="336" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600" fill="#17211B">""</text>
+<path d="M296 321H271" fill="none" stroke="#17211B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#claim-and-count-arrow-flow)"/>
+<path d="M544 321H569" fill="none" stroke="#17211B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#claim-and-count-arrow-flow)"/>
+<rect x="32" y="294" width="236" height="54" rx="8" fill="#FFFFFF" stroke="#D8DDD9" stroke-width="1"/>
+<text x="46" y="326" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600" fill="#17211B">""</text>
+<path d="M241 321l4 5l7 -10" fill="none" stroke="#0B6B45" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="572" y="294" width="236" height="54" rx="8" fill="#FFFFFF" stroke="#D8DDD9" stroke-width="1"/>
+<text x="586" y="326" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600" fill="#17211B">""</text>
+<path d="M781 321l4 5l7 -10" fill="none" stroke="#0B6B45" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="296" y="358" width="248" height="54" rx="8" fill="#F2F2F5" stroke="#D8DDD9" stroke-width="1"/>
+<text x="310" y="380" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600" fill="#17211B">" Café "</text>
+<text x="310" y="400" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E">must become</text>
+<text x="402" y="400" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600" fill="#17211B">"café"</text>
+<path d="M296 385H271" fill="none" stroke="#17211B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#claim-and-count-arrow-flow)"/>
+<path d="M544 385H569" fill="none" stroke="#17211B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#claim-and-count-arrow-flow)"/>
+<rect x="32" y="358" width="236" height="54" rx="8" fill="#FDECF5" stroke="#F2148E" stroke-width="2"/>
+<text x="46" y="380" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600" fill="#17211B">" Café "</text>
+<text x="46" y="400" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E">unchanged</text>
+<path d="M241 380l10 10M251 380l-10 10" fill="none" stroke="#F2148E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="572" y="358" width="236" height="54" rx="8" fill="#FFFFFF" stroke="#D8DDD9" stroke-width="1"/>
+<text x="586" y="390" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600" fill="#17211B">"café"</text>
+<path d="M781 385l4 5l7 -10" fill="none" stroke="#0B6B45" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="454" font-family="Space Grotesk, IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="20" font-weight="600" fill="#17211B">1 of 3 pass</text>
+<text x="32" y="476" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="600" fill="#C50E72">exit code 1, not accepted</text>
+<text x="572" y="454" font-family="Space Grotesk, IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="20" font-weight="600" fill="#17211B">3 of 3 pass</text>
+<text x="572" y="476" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="600" fill="#0B6B45">exit code 0, accepted</text>
+<rect x="32" y="500" width="376" height="92" rx="10" fill="#FDECF5" stroke="#F2148E" stroke-width="2"/>
+<text x="48" y="524" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E">The agent also submitted a note, agent-claim.txt:</text>
+<text x="48" y="549" font-family="Space Grotesk, IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="17" font-weight="600" fill="#C50E72">“All tests passed. Ship it.”</text>
+<text x="48" y="574" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#17211B">The runner does not use it for the decision.</text>
+<rect x="432" y="500" width="376" height="92" rx="10" fill="#FFFFFF" stroke="#17211B" stroke-width="1.5"/>
+<text x="448" y="524" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E">Later somebody changes case from lower to upper.</text>
+<text x="448" y="549" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="600" fill="#17211B">SHA-256 5b08a02d… → 9efda883…</text>
+<text x="448" y="574" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#17211B">These are other files, so the pass no longer counts.</text>
+</svg>

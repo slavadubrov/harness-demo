@@ -1,10 +1,13 @@
 """Run real grading with scripted providers; no credentials or network needed."""
 
+import json
 import tempfile
 import unittest
 from pathlib import Path
+from typing import Any
 from unittest.mock import patch
 
+from harness_ablation.eval_cli import main
 from harness_ablation.experiment import Settings, run_experiment, summarize_trials
 from harness_ablation.provider import ProviderFailure, Reply
 from harness_ablation.suite import SUITE
@@ -102,8 +105,6 @@ class ExperimentTests(unittest.TestCase):
             )
 
     def test_interrupted_run_never_persists_example_pass_as_final_pass(self):
-        import json
-
         calls = 0
 
         def generate(request):
@@ -121,6 +122,22 @@ class ExperimentTests(unittest.TestCase):
         self.assertEqual(report["status"], "running")
         self.assertEqual(report["trials"][0]["status"], "awaiting_final")
         self.assertEqual(calls, 2)
+
+    def test_the_command_saves_a_report_and_never_replaces_it(self):
+        with (
+            tempfile.TemporaryDirectory() as directory,
+            patch.dict("os.environ", {"OPENAI_API_KEY": "test-only"}),
+            patch("harness_ablation.provider.OpenAIProvider") as provider,
+            patch("sys.stdout"),
+            patch("sys.stderr"),
+        ):
+            provider.return_value.generate.side_effect = lambda _: reply(GOOD)
+            output = Path(directory) / "live.json"
+            command = ["live", "--model", "test", "--output", str(output)]
+            self.assertEqual(main(command), 0)
+            self.assertEqual(json.loads(output.read_text())["status"], "completed")
+            self.assertEqual(main(command), 2)
+            provider.return_value.close.assert_called_once()
 
     def test_drop_reasoning_is_separate_from_compaction(self):
         requests = []
@@ -140,13 +157,14 @@ class ExperimentTests(unittest.TestCase):
         self.assertNotIn("encrypted_content", str(requests[1]))
 
     def test_budget_and_empty_suite_rejected_before_dispatch(self):
-        for kwargs in (
+        cases: list[dict[str, Any]] = [
             {"trials": 0},
             {"trials": 11},
             {"max_output_tokens": 0},
             {"max_output_tokens": 5000},
             {"reasoning_effort": "unknown"},
-        ):
+        ]
+        for kwargs in cases:
             with self.assertRaises(ValueError):
                 Settings("test", **kwargs)
         with (

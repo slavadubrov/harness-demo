@@ -5,9 +5,10 @@ build-backend = "hatchling.build"
 [project]
 name = "harness-ablation-lab"
 version = "0.2.0"
-description = "A deterministic teaching lab for agent-harness ablation."
+description = "Accept an agent's work by checking its exact files, not its words."
 readme = "README.md"
-requires-python = ">=3.11"
+license = "MIT"
+requires-python = ">=3.12"
 dependencies = []
 
 [project.optional-dependencies]
@@ -21,22 +22,31 @@ harness-eval = "harness_ablation.eval_cli:main"
 packages = ["src/harness_ablation"]
 
 [dependency-groups]
-dev = ["pyrefly", "skylos",
+dev = [
+  "pyrefly",
   "ruff>=0.12.0",
-  "mypy>=1.15,<2",
+  "skylos",
 ]
 
-[tool.mypy]
-python_version = "3.11"
-strict = true
-files = ["src"]
+[tool.pyrefly]
+project-includes = ["src", "tests"]
+python-version = "3.12"
 
 [tool.ruff]
 line-length = 88
-target-version = "py311"
+target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.skylos]
+exclude = [".env", ".env.*", ".skylos", "report"]
+# Pyrefly checks the types here, and there is no pre-commit file.
+ignore = ["SKY-R101", "SKY-R104"]
+
+[tool.skylos.gate]
+max_high = 0
+max_quality = 100000 # complexity and style findings are advice
 
 [tool.uv]
 exclude-newer = "7 days"

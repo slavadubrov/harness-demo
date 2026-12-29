@@ -53,7 +53,7 @@ class OpenAIProvider:
         self.client.close()
 
     def generate(self, request: dict[str, Any]) -> Reply:
-        """Preserve output items for reasoning retention, but omit them from reports."""
+        """Send one request and return its complete answer, or raise ProviderFailure."""
         from openai import APIError
 
         partial = False
@@ -71,47 +71,10 @@ class OpenAIProvider:
                     elif kind == "response.created":
                         response_id = data["response"]["id"]
                     elif kind in {"error", "response.failed", "response.incomplete"}:
-                        error = (
-                            data.get("error")
-                            or data.get("response", {}).get("error")
-                            or data
-                        )
-                        raise ProviderFailure(
-                            str(error.get("code", kind)),
-                            request_id=request_id,
-                            response_id=response_id,
-                            partial_output=partial,
-                        )
+                        raise ProviderFailure(failure_code(data))
                     elif kind == "response.completed":
                         completed = data["response"]
-            if completed is None or completed.get("status") != "completed":
-                raise ProviderFailure("missing_completion")
-            output = completed["output"]
-            content = [
-                part
-                for item in output
-                if item["type"] == "message"
-                for part in item["content"]
-            ]
-            if any(part["type"] == "refusal" for part in content):
-                raise ProviderFailure("refusal")
-            text = "".join(
-                part["text"] for part in content if part["type"] == "output_text"
-            )
-            if not text:
-                raise ProviderFailure("empty_output")
-            usage = completed.get("usage")
-            if not usage:
-                raise ProviderFailure("missing_usage")
-            return Reply(
-                text,
-                output,
-                completed["model"],
-                completed["id"],
-                request_id,
-                usage["input_tokens"],
-                usage["output_tokens"],
-            )
+            return read_reply(completed, request_id)
         except ProviderFailure as exc:
             exc.request_id = exc.request_id or request_id
             exc.response_id = exc.response_id or response_id
@@ -119,7 +82,7 @@ class OpenAIProvider:
             raise
         except APIError as exc:
             raise ProviderFailure(
-                str(exc.code or type(exc).__name__),
+                exc.code or type(exc).__name__,
                 parameter=exc.param,
                 request_id=getattr(exc, "request_id", request_id),
                 response_id=response_id,
@@ -133,6 +96,43 @@ class OpenAIProvider:
                 response_id=response_id,
                 partial_output=partial,
             ) from None
+
+
+def failure_code(event: dict[str, Any]) -> str:
+    """The reason that the API gives, or the type of the event if it gives none."""
+    response = event.get("response") or {}
+    error = event.get("error") or response.get("error") or event
+    # An answer that reaches the output limit has the reason max_output_tokens.
+    incomplete = response.get("incomplete_details") or {}
+    return str(error.get("code") or incomplete.get("reason") or event["type"])
+
+
+def read_reply(response: dict[str, Any] | None, request_id: str | None) -> Reply:
+    """Accept only a completed answer with text and token counts."""
+    if response is None or response.get("status") != "completed":
+        raise ProviderFailure("missing_completion")
+    # The next request sends these items again; the report leaves them out.
+    output = response["output"]
+    content = [
+        part for item in output if item["type"] == "message" for part in item["content"]
+    ]
+    if any(part["type"] == "refusal" for part in content):
+        raise ProviderFailure("refusal")
+    text = "".join(part["text"] for part in content if part["type"] == "output_text")
+    if not text:
+        raise ProviderFailure("empty_output")
+    usage = response.get("usage")
+    if not usage:
+        raise ProviderFailure("missing_usage")
+    return Reply(
+        text,
+        output,
+        response["model"],
+        response["id"],
+        request_id,
+        usage["input_tokens"],
+        usage["output_tokens"],
+    )
 
 
 def response_format() -> dict[str, Any]:
